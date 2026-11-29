@@ -423,7 +423,106 @@
       <img src="../img/proces_66.png" alt="Captura 66 de la pràctica">
       <p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
      </article>
-    
+
+<article class="apartat" id="apartat4">
+      <h2>1. Còpies de seguretat</h2>
+      <p>Per a realitzar aquest treball afegirem a la VM un disc dur nou d’1 GB i després accedirem a la màquina virtual i obrirem una terminal on executarem la comanda <strong>“lsblk”</strong> per a buscar el nom del disc nou, en aquest cas compta amb el nom sdc.</p>
+      <img src="../img/copies_01.png" alt="Captura 1 de la pràctica">
+      <p>Seguidament obrirem l’eina fdisk sobre el nostre disc dur que hem afegit amb la comanda <strong>“sudo fdisk /dev/sdc”</strong> i començarem amb la configuració de les particions amb <strong>“n”</strong>, després especificarem que volem que siguin particions primàries i que la primera partició tingui un tamany de 800M en el seu últim sector.</p>
+      <img src="../img/copies_02.png" alt="Captura 2 de la pràctica">
+      <p>A continuació amb la comanda <strong>“sudo mkfs.ext4 -L copies /dev/sdc1”</strong> per a realitzar un formateig de la partició de les copies en el sistema de fitxer ext4 amb el nom d’etiqueta copies.</p>
+      <img src="../img/copies_03.png" alt="Captura 3 de la pràctica">
+      <p>Després amb el comandament <strong>“sudo mkfs.ext4 -L caixa /dev/sdc2”</strong> formatarem la particio de la caixa forta utilitzant el sistema de fitxers ext4 amb l’etiqueta caixa.</p>
+      <img src="../img/copies_04.png" alt="Captura 4 de la pràctica">
+      <p>Crearem les dues carpetes que farem servir per al muntatge amb el comandament <strong>“sudo mkdir -p /mnt/copies /mnt/caixa”</strong> i seguidament amb la comanda <strong>“sudo blkid /dev/sdc1”</strong> veurem l’UUID de la partició de les còpies (sdc1).</p>
+      <img src="../img/copies_05.png" alt="Captura 5 de la pràctica">
+      <p>Ara amb la comanda <strong>“sudo cp /etc/fstab /etc/fstab.copia”</strong> realitzarem una còpia de seguretat del fitxer /etc/fstab i obrirem el fitxer /etc/fstab amb el comandament <strong>“sudo nano /etc/fstab”</strong>.</p>
+      <img src="../img/copies_06.png" alt="Captura 6 de la pràctica">
+      <p>Dins del fitxer afegirem al final les dues linies, una amb el nostre UUID de la particio de copies per a que es monti en la ruta /mnt/copies amb ext4 de forma per defecte i l’altra especificarem que la caixa es munta per l’etiqueta i no per l’UUID, ja que la sala 3 es fara un formateig el qual provocara el canvi de la UUID.</p>
+      <img src="../img/copies_07.png" alt="Captura 7 de la pràctica">
+      <p>Després amb <strong>“sudo systemctl daemon-reload”</strong> avisarem al sistema que el fitxer /etc/fstab s’ha realitzat un canvi, seguidament amb la comanda <strong>“sudo mount -a”</strong> muntarem tot el que diu en el fitxer <strong>“/etc/fstab”</strong>.</p>
+      <img src="../img/copies_08.png" alt="Captura 8 de la pràctica">
+      <p>Seguidament amb <strong>“sudo chown $USER: /mnt/copies”</strong> farem que la carpeta de copies sigui del nostre usuari, després amb la comanda <strong>“mkdir -p ~/escape”</strong> crearem la carpeta on guardarem els scripts del joc i accedirem al directori amb <strong>“cd ~/escape”</strong>.</p>
+      <img src="../img/copies_09.png" alt="Captura 9 de la pràctica">
+      <p>Ara amb la comanda <strong>“nano crea_sala.sh”</strong> crearem el fitxer per a afegir l’script que preparara la sala.</p>
+      <img src="../img/copies_10.png" alt="Captura 10 de la pràctica">
+      <p>Dins del fitxer afegirem el contigut posat en el enuciat del treball el qual realitzara un desxifratge de cada clau en el moment de crear el fitxer, seguidament guardarem tots els canvis i sortirem polsant CTRL+X.</p>
+      <img src="../img/copies_11.png" alt="Captura 11 de la pràctica">
+      <p>Després crearem el fitxer on afegirem l’script de desastres amb el comandament <strong>“nano desastre.sh”</strong>.</p>
+      <img src="../img/copies_12.png" alt="Captura 12 de la pràctica">
+      <p>Com abans copiarem el contigut que ens indiquen en el treball, per a seguidament guardar tots els canvis fets i sortir de l’script.</p>
+      <img src="../img/copies_13.png" alt="Captura 13 de la pràctica">
+      <p>Amb la comanda <strong>“chmod +x crea_sala.sh desastre.sh”</strong> li donarem permis d’execució als dos scripts que hem creat.</p>
+      <img src="../img/copies_14.png" alt="Captura 14 de la pràctica">
+      <p>A continuació prepararem la sala amb <strong>“./crea_sala.sh”</strong>, el qual podem observar que ens surt com a resposta <strong>“La sala està a punt, Que comenci el joc!”</strong>.</p>
+      <img src="../img/copies_15.png" alt="Captura 15 de la pràctica">
+      <p>Comprovarem amb la comanda  <strong>“lsblk -f /dev/sdc”</strong> el disc i la sala, com podem observar ens surt les dues partions copies i caixa amb el seu UUID de la  /mnt/caixa i /mnt/copies.</p>
+      <img src="../img/copies_16.png" alt="Captura 16 de la pràctica">
+      <p>Copiarem tota la sala amb totes les seves carpetes i els seus permisos i dades al nostre disc dur que s’hanomena sala_cp utilitzant la comanda <strong>“cp -a ~/sala /mnt/copies/sala_cp”</strong>, seguidament comprovarem que hi ha en copia amb <strong>“ls /mnt/copies/sala_cp”</strong>.</p>
+      <img src="../img/copies_17.png" alt="Captura 17 de la pràctica">
+      <p>Executarem el primer desastre amb la comanda <strong>“./desastre-sh 1”</strong>, com podem observar ens surt un avis que ens diu DESASTRE 1. Alguna cosa ha desaparegut de la sala, després utilitzarem la comanda <strong>“ls ~/sala”</strong> per a veure què queda a la sala, en aquest cas ens queden sols fotos i notes.</p>
+      <img src="../img/copies_18.png" alt="Captura 18 de la pràctica">
+      <p>A continuació recuperarem la còpia feta amb la comanda <strong>“cp -a /mnt/copies/sala_cp/expedients ~/sala/”</strong> i llegirem la clau creada utilitzant la comanda <strong>“cat ~/sala/expedients/clau1.txt”</strong>, en aquest cas ens mostra <strong>“Clau de la sala 1 · UNA”</strong>, això vol dir que la sala esta oberta.</p>
+      <img src="../img/copies_19.png" alt="Captura 19 de la pràctica">
+      <p>Realitzarem la primera còpia amb l’eina rsync amb els mateixos permisos i les dates, per últim també ens mostren els fitxers que copia, com podem observar s’ha copiat les carpetes i els usuaris, ja que el podem observar.</p>
+      <img src="../img/copies_20.png" alt="Captura 20 de la pràctica">
+      <p>En un cas que tornassim a repetir l’odre <strong>“rsync -av ~/sala/ /mnt/copies/sala_rsync/”</strong>, en aquest cas no es copia res, ja que no ha canviat res, això ho podem coneixer com a còpia incremental.</p>
+      <img src="../img/copies_21.png" alt="Captura 21 de la pràctica">
+      <p>Seguidament crearem un fitxer nou a la sala amb el comandament <strong>“echo "Nova cita" &gt; ~/sala/notes/cita.txt”</strong>, després de crear el fitxer cita.txt tornarem a executar la comanda <strong>“rsync -av ~/sala/ /mnt/copies/sala_rsync/”</strong>, en aquest cas ens dona un avis que només es copia el fitxer nou.</p>
+      <img src="../img/copies_22.png" alt="Captura 22 de la pràctica">
+      <p>Ara executarem la comanda <strong>“./desastre.sh 2”</strong> per a poder provocar el segon desastre on ens mostra amb un avis <strong>“DESASTRE 2. Alguna cosa ha desaparegut de la sala…”</strong>, seguidament executarem <strong>“rsync -av --delete --dry-run ~/sala/ /mnt/copies/sala_rsync/”</strong> on s’esborrara la còpia que ja no és a l’original.</p>
+      <img src="../img/copies_23.png" alt="Captura 23 de la pràctica">
+      <p>Com abans recuperarem la clau de la còpia, però en sentit contrari utilitzant la comanda <strong>“rsync -av /mnt/copies/sala_rsync/fotos/clau2.txt ~/sala/fotos/”</strong> i llegirem la clau de la còpia amb el comandament <strong>“cat ~/sala/fotos/clau2.txt”</strong>, la qual és <strong>“Clau de la sala 2 · CÒPIA”</strong>.</p>
+      <img src="../img/copies_24.png" alt="Captura 24 de la pràctica">
+      <p>Després de saber la clau esborrarem un fitxer que volem treure de la sala amb la comanda <strong>“rm ~/sala/notes/cita.txt”</strong>.</p>
+      <img src="../img/copies_25.png" alt="Captura 25 de la pràctica">
+      <p>Ara amb <strong>“rsync -av --delete --backup --backup-dir=/mnt/copies/esborrats ~/sala/ /mnt/copies/sala_rsync/”</strong> guardarem el fitxer que s’esborra en una carpeta a part.</p>
+      <img src="../img/copies_26.png" alt="Captura 26 de la pràctica">
+      <p>Comprovarem que el fitxer que s’ha esborrat s’hagi guardat correctament amb la comanda <strong>“ls -R /mnt/copies/esborrats”</strong>, com podem observar en aquest cas s’ha guardat correctament, ja que ens apareix el fitxer esborrat en la carpeta d’esborrats.</p>
+      <img src="../img/copies_27.png" alt="Captura 27 de la pràctica">
+      <p>Desmuntarem la caixa, ja que després crearem una imatge, la qual ens fa que la partició estigui desmuntada, per a fer-ho executarem <strong>“sudo umount /mnt/caixa”</strong>, seguidament per a crear la imatge de la partició sencera utilitzarem <strong>“sudo dd if=/dev/sdc2 of=/mnt/copies/caixa.img bs=1M status=progress”</strong>.</p>
+      <img src="../img/copies_28.png" alt="Captura 28 de la pràctica">
+      <p>Ara comprovarem que la imatge és idèntica a la partició de caixa amb la comanda <strong>“sudo sha256sum /dev/sdc2 /mnt/copies/caixa.img”</strong>, com podem observar son iguals, això ho podem veure per el seu hash.</p>
+      <img src="../img/copies_29.png" alt="Captura 29 de la pràctica">
+      <p>Seguidament tornarem a muntar la partició de la caixa amb <strong>“sudo mount /mnt/caixa”</strong>, per a després provocar el tercer desastre executant la comanda <strong>“./desastre.sh 3”</strong>.</p>
+      <img src="../img/copies_30.png" alt="Captura 30 de la pràctica">
+      <p>A continuació observarem que es lo que hi ha en la caixa amb el comandament <strong>“ls /mnt/caixa”</strong>, en aquest cas ens surt el fitxer anomenat <strong>“lost+found”</strong>, despres de veure això tornarem a desmuntar la caixa per a poder restaurar-la amb <strong>“sudo umount /mnt/caixa”</strong>.</p>
+      <img src="../img/copies_31.png" alt="Captura 31 de la pràctica">
+      <p>Amb <strong>“sudo dd if=/mnt/copies/caixa.img of=/dev/sdc2 bs=1M status=progress”</strong> escriurem en la imatge a sobre de la partició, en aquest cas l’origen es la imatge i el destí la partició caixa.</p>
+      <img src="../img/copies_32.png" alt="Captura 32 de la pràctica">
+      <p>Tornarem a muntar la caixa amb <strong>“sudo mount /mnt/caixa”</strong> i llegirem la clau amb el comandament <strong>“cat /mnt/caixa/clau3.txt”</strong>, com podem veure la clau de la sala 3 es SENSE.</p>
+      <img src="../img/copies_33.png" alt="Captura 33 de la pràctica">
+      <p>Seguidament instal·larem el Deja Dup amb la comanda <strong>“sudo apt install deja-dup”</strong> i esperarem que finalitze la seva instal·lació.</p>
+      <img src="../img/copies_34.png" alt="Captura 34 de la pràctica">
+      <p>Després de finalitzar la instal·lació del deja Dup crearem una carpeta on guardarem les còpies amb la comanda <strong>“mkdir -p /mnt/copies/dejadup”</strong>.</p>
+      <img src="../img/copies_35.png" alt="Captura 35 de la pràctica">
+      <p>A continuació obrirem l’aplicació de còpies de seguretat i polsarem en l’opció de <strong>“crear la teva primera copia”</strong>.</p>
+      <img src="../img/copies_36.png" alt="Captura 36 de la pràctica">
+      <p>Seguidament triarem que l’emmagatzematge tinga l’ubicació d’una carpeta local, la qual sigui la carpeta <strong>“/mnt/copies/dejadup”</strong> i que la carpeta que volem respaldar es la de <strong>“~/sala”</strong>, després especificarem que volem protegir la còpia amb una contrasenya.</p>
+      <img src="../img/copies_37.png" alt="Captura 37 de la pràctica">
+      <p>Com podem observar ja tenim creada la primera còpia creada en el deja dup, ja que podem veure que ens mostra que la còpia més recent s’ha fet avui.</p>
+      <img src="../img/copies_39.png" alt="Captura 39 de la pràctica">
+      <p>A continuació crearem un fitxer nou a la sala amb la comanda <strong>“echo "Fitxer de la segona còpia" &gt; ~/sala/notes/segona.txt”</strong></p>
+      <img src="../img/copies_40.png" alt="Captura 40 de la pràctica">
+      <p>Tornarem a accedir al Deja Dup on prenarem altra vegada l’opció de <strong>“respaldar ahora”</strong>, en aquest cas aquesta copia sira una incremental, perque sols guardará lo que ha canviat.</p>
+      <img src="../img/copies_41.png" alt="Captura 41 de la pràctica">
+      <p>Després de fer la còpia incremental, tornarem a la terminal i provocarem l'últim desastre amb <strong>“./desastre.sh 4”</strong>.</p>
+      <img src="../img/copies_42.png" alt="Captura 42 de la pràctica">
+      <p>Ara si revisem dins de la carpeta notes podem observar que sols ens surt els fitxers anomenats segona.txt i tasques.txt.</p>
+      <img src="../img/copies_43.png" alt="Captura 43 de la pràctica">
+      <p>Dins de l’aplicació Deja Dup polsarem en examinar copies de seguretat en l'última còpia que hem realitzat, seguidament polsarem polsarem en l'última còpia feta on per accedir posarem la contrasenya que havien especificat.</p>
+      <img src="../img/copies_44.png" alt="Captura 44 de la pràctica">
+      <p>En obrir la còpia més recent en el explorador de fitxers podem observar que ens surt el fitxer de la clau4.txt i els dos fitxers anomenats segona.txt i tasques.txt.</p>
+      <img src="../img/copies_46.png" alt="Captura 46 de la pràctica">
+      <p>Seguidament tornarem a la carpeta de notes de la còpia incremental i polsarem damunt i prenarem en l’opció de <strong>“copiar en”</strong>, per a poder realitzar la còpia en <strong>“~/sala/notes”</strong>.</p>
+      <img src="../img/copies_47.png" alt="Captura 47 de la pràctica">
+      <p>Després de polsar en copiar, seguidament seleccionarem la carpeta on volem fer la còpia, la qual en aquest cas es la de ~/sala/notes, en fer això ens donarà un avis que hi ha fitxers que són iguals, per això li direm que volem combinar la carpeta notes.</p>
+      <img src="../img/copies_48.png" alt="Captura 48 de la pràctica">
+      <p>Per a finalitzar tornarem a la terminal i executarem la comanda <strong>“cat ~/sala/notes/clau4.txt”</strong>, com podem observar, ja ens apareix l'última clau en la carpeta que voliem, això ho podem saber, ja que ens mostren que la clau és PROVAR.</p>
+      <img src="../img/copies_50.png" alt="Captura 50 de la pràctica">
+      <p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
+     </article>
+      
     <article class="apartat" id="apartat5">
             <h2>5. Gestió d'usuaris i grups (1a part)</h2>
       <p>Executarem la comanda <strong>“whoami”</strong>, gràcies a això podem saber amb quin usuari estem utilitzant, en aquest cas és valeria, seguidament amb 
@@ -689,6 +788,119 @@
       <p>Per a finalitzar executarem la comanda <strong>“find /usr/bin -perm -4000 2>/dev/null”</strong> per a realitzar una búsqueda 
         de tots els programes del sistema que tenen el bit SUID, en aquest cas podem veure ordres que en algun moment més permisos que l’usuari que fa l’execució.</p>
       <img src="../img/usuaris2_30.png" alt="Captura 30 de la pràctica">
+      <p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
+     </article>
+
+       <article class="apartat" id="apartat7">
+      <h2>1. Gestió d'usuaris i grups · 3a part</h2>
+      <p>Primer que tot observarem que hi ha dins de la nostra carpeta personal amb la comanda <strong>“ls”</strong>, com podem veure ens surt les carpetes normals de sempre: Baixades, Documents, Escriptori, però si tornem a observar-ho amb <strong>“ls -a”</strong> ens mostra fitxers i carpetes ocultes, el qual <strong>“.”</strong> es la carpeta on sóc i el <strong>“..”</strong> es la de sobre.</p>
+      <img src="../img/usuaris3_01.png" alt="Captura 1 de la pràctica">
+      <p>Seguidament amb <strong>“ls -la /etc/skel”</strong> veurem la carpeta model amb més detalls, com podem observar ens apareix tres fitxers ocults, però res més, els quals són de l’usuari root.</p>
+      <img src="../img/usuaris3_02.png" alt="Captura 2 de la pràctica">
+      <p>A continuació amb la comanda <strong>“sudo ls -la /home/pau”</strong> per a observar la carpeta de Pau, com en aquest cas és un altre usuari utilitzarem sudo, com podem veure també ens surt els tres fitxers anteriors <strong>“.bash_logout, .bashrc, .profile”</strong>, això passa perquè quan es crear l’usuari es va copiar aquests fitxers de <strong>“etc/skel”</strong>.</p>
+      <img src="../img/usuaris3_03.png" alt="Captura 3 de la pràctica">
+      <p>Després amb el comandament <strong>“sudo diff /etc/skel/.bashrc /home/pau/.bashrc”</strong> comprovarem que el fitxer .bashrc de Pau sigui una copia exacta del model, com podem observar no ens surt cap avis, això vol dir que els fitxers són iguals.</p>
+      <img src="../img/usuaris3_04.png" alt="Captura 4 de la pràctica">
+      <p>Ara amb la comanda <strong>“cat ~/.profile”</strong> observarem la configuració del fitxer <strong>“.profile”</strong>, si ens fixem en el primer tros ens indica que si el shell és bash i existeix el .bashrc, llegeix-lo, ara si observem el segon tros ens indica que si tenim una carpeta bin a la nostra carpeta, s’haura d’afegir al PATH, el qual és la llista de carpetes on bash busca les ordres.</p>
+      <img src="../img/usuaris3_05.png" alt="Captura 5 de la pràctica">
+      <p>Amb el comandament <strong>“grep -n alias ~/.bashrc”</strong> buscarem el nostre .bashrc, quan parlem d’un alies ens referim a un nom curt que substitueix una ordre més llarga, en aquest cas podem observar molts alies creats com <strong>“alias ll=‘ls -alF’”</strong> o <strong>“alias la=‘ls -A’”</strong>.</p>
+      <img src="../img/usuaris3_06.png" alt="Captura 6 de la pràctica">
+      <p>Provarem l’alies <strong>“ll”</strong>, com podem observar ens mostra una resposta que es mostraría en executar la comanda <strong>“ls -alF”</strong>, això ho podem saber en fer servir la comanda <strong>“type ll”</strong>, per a preguntar al bash que és i en aquest cas ens mostra la comanda ls -alF.</p>
+      <img src="../img/usuaris3_07.png" alt="Captura 7 de la pràctica">
+      <p>Executarem la comanda <strong>“grep -n HIST ~/.bashrc”</strong> per a què veure quines ordres recorda l’historial i el podem recuperar amb una fletxa a amunt, en aquest cas podem veure ordres com <strong>“HISTFILESIZE=2000”</strong>.</p>
+      <img src="../img/usuaris3_08.png" alt="Captura 8 de la pràctica">
+      <p>Seguidament observarem el .bash_logout amb la comanda <strong>“cat ~/.bash_logout”</strong>, com abans podem observar que la primera linea ens diu que s’executa quan es surt d’un shell de login, el qual fa una neteja de pantalla, però sols en una consola de text.</p>
+      <img src="../img/usuaris3_09.png" alt="Captura 9 de la pràctica">
+      <p>A continuació amb <strong>“mkdir ~/copies”</strong> crearem una carpeta anomenada copies, per a després amb <strong>“cp ~/.bashrc ~/copies/bashrc_meu”</strong> farem una còpia en el nostre .bashrc i per últim executarem la comanda <strong>“nano ~/.bashrc”</strong> per a accedir dins del fitxer .bashrc.</p>
+      <img src="../img/usuaris3_10.png" alt="Captura 10 de la pràctica">
+      <p>Dins del .bashrc anirem al final del fitxer i escriurem aquestes línies, per a poder saber que es realitza es crea un comentari <strong>“Personalització de l’administrador”</strong>, la segona linea es el text prompt <strong>“PS1”</strong> el qual sortirà l’esquerra abans de cada ordre que es faci, el qual en aquest cas es [ADMIN], la tercera es creu un àlies per a mostra les 4 línies de /etc/passwd, per últim es mostra un missatge amb echo.</p>
+      <img src="../img/usuaris3_11.png" alt="Captura 11 de la pràctica">
+      <p>Observem que no hi ha cap canvi, això passa perquè el .bashrc el llegeix en obrir el terminal i quan estava obert des de fa temps no es veu els canvis, per això haurem d'utilitzar la comanda <strong>“source ~/.bashrc”</strong>, en fer això es realitzar el canvi, i ens donen la benvinguda i apareixerà [ADMIN] al costat esquerre de les comandes, seguidament amb <strong>“nous”</strong> provarem l’alies nou, com podem observar ens surten les 4 últimes línies de /etc/passwd.</p>
+      <img src="../img/usuaris3_12.png" alt="Captura 12 de la pràctica">
+      <p>Si obrim altra pestanya de terminal polsant <strong>“CTRL + SHIFT + T”</strong> el missatge i el ADMIN ens surten sols, això passa perquè la pestanya nova llegeix el .bashrc al obrirse.</p>
+      <img src="../img/usuaris3_13.png" alt="Captura 13 de la pràctica">
+      <p>Seguidament amb la comanda <strong>“sudo su - pau”</strong> accedirem a l’usuari pau i afegirem la seva contrasenya que vam posar en les anteriors activitats, com podem observar no ens surt ADMIN i el missatge perquè és un usuari normal i executar <strong>“nous”</strong> que no reconeix l’alies creat, això passa perquè cada un té el seu .bashrc i sols hem canviat el nostre.</p>
+      <img src="../img/usuaris3_14.png" alt="Captura 14 de la pràctica">
+      <p>A continuació amb <strong>“shopt login_shell”</strong> presentarem al bash si el nostre terminal és un shell de login, en aquest cas el cmd que obrim no és login, per això sols llegeix el .bashrc, seguidament amb <strong>“bash -l”</strong> obrirem un shell de login dins del cmd i tornarem a preguntar, en aquest cas si que es de login, per últim sortirem del shell amb <strong>“exit”</strong>.</p>
+      <img src="../img/usuaris3_15.png" alt="Captura 15 de la pràctica">
+      <p>Després executarem el comandament <strong>“cp ~/.bash_logout ~/copies/bash_logout_meu”</strong> per a fer una copia del nostre .bash_logout al bashrc_logout_meu i amb <strong>“nano ~/.bash_logout”</strong> accedirem al fitxer.</p>
+      <img src="../img/usuaris3_16.png" alt="Captura 16 de la pràctica">
+      <p>Dins del fitxer anirem al final del tot i afegirem aquesta linea per a que quan l’usuari sorti ens aparegui un missatge que doni la despedida, per últim guardarem els canvis i sortirem.</p>
+      <img src="../img/usuaris3_17.png" alt="Captura 17 de la pràctica">
+      <p>Ara provarem que funciona executant altra vegada <strong>“bash -l”</strong> per a obrir un shell de login i seguidament sortint amb <strong>“exit”</strong>, com podem observar en surt el missatge que vam configurar en el fitxer .bash_logout.</p>
+      <img src="../img/usuaris3_18.png" alt="Captura 18 de la pràctica">
+      <p>Seguidament realitzarem una copia dels tres fitxers models (.bashrc, .profile, .bash_logout) amb les comandes <strong>“cp /etc/skel/.bashrc ~/copies/skel_bashrc”</strong>, <strong>“cp /etc/skel/.profile ~/copies/skel_profile”</strong> i <strong>“cp /etc/skel/.bash_logout ~/copies/skel_bash_logout”</strong></p>
+      <img src="../img/usuaris3_19.png" alt="Captura 19 de la pràctica">
+      <p>Amb <strong>“sudo nano /etc/skel/BENVINGUDA.txt”</strong> crearem el fitxer de benvinguda dins de la carpeta /etc/skel, com aquesta carpeta es de root haurem de fer servir el sudo.</p>
+      <img src="../img/usuaris3_20.png" alt="Captura 20 de la pràctica">
+      <p>Dins del fitxer afegir les cinc línies, els quals tots són frases, per últim guardarem els canvis i sortirem del fitxer txt de benvinguda.</p>
+      <img src="../img/usuaris3_21.png" alt="Captura 21 de la pràctica">
+      <p>Executarem les comandes <strong>“sudo mkdir /etc/skel/projectes”</strong> per a crear una carpeta de projectes del kit i <strong>“sudo nano /etc/skel/.bashrc”</strong> per a afegir el segell de l’estudi al .bashrc model</p>
+      <img src="../img/usuaris3_22.png" alt="Captura 22 de la pràctica">
+      <p>Dins del fitxer anirem al final del tot i afegirem les línies que estan posades en l’enunciat del treball, per últim guardarem els canvis amb CTRL+O i sortirem amb CTRL+X.</p>
+      <img src="../img/usuaris3_23.png" alt="Captura 23 de la pràctica">
+      <p>Seguidament amb la comanda <strong>“sudo nano /etc/skel/.profile”</strong> per a aefir un missatge d’entrada al .profile.</p>
+      <img src="../img/usuaris3_24.png" alt="Captura 24 de la pràctica">
+      <p>Dins del fitxer afegirem la linea <strong>“echo "Benvingut/da a PixelForge, $USER. Escriu ajuda per començar."”</strong>, aquesta línia és la crea el missatge d’entrada, com es .profile sols sortira una vegada en iniciar sessió i no cada cop que s’obri un terminal.</p>
+      <img src="../img/usuaris3_25.png" alt="Captura 25 de la pràctica">
+      <p>Ara amb <strong>“sudo nano /etc/skel/.bash_logout”</strong> accedirem dins del .bash_logout per a afegir-li un comiat.</p>
+      <img src="../img/usuaris3_26.png" alt="Captura 26 de la pràctica">
+      <p>Dins del fitxer afegirem la linea <strong>“echo "Fins demà, $USER. Recorda desar la feina."”</strong> per a crear el comiat que volem que surti, guardarem els canvis i sortirem del fitxer.</p>
+      <img src="../img/usuaris3_27.png" alt="Captura 27 de la pràctica">
+      <p>Seguidament amb la comanda <strong>“ls -la /etc/skel”</strong> observarem els canvis que han quedat al kit, com podem observar ens surt el fitxer de text <strong>“BENVINGUDA.txt”</strong> i la carpeta <strong>“projectes”</strong>.</p>
+      <img src="../img/usuaris3_28.png" alt="Captura 28 de la pràctica">
+      <p>Compararem el .bashrc amb la còpia que hem realitzat abans de canviar-ho, com podem observar ens mostra les línies noves que hi ha en el fitxer nou i no de la còpia feta.</p>
+      <img src="../img/usuaris3_29.png" alt="Captura 29 de la pràctica">
+      <p>Seguidament amb el comandament <strong>“sudo adduser ona”</strong> per a crear a l’usuari ona amb la contrasenya Pixel.2026, amb el nom complet Ona Ferrer.</p>
+      <img src="../img/usuaris3_30.png" alt="Captura 30 de la pràctica">
+      <p>Ara amb <strong>“sudo ls-la /var/ona”</strong> observare, que hi ha en la seva carpeta, com podem observar ens surt tot el kit que havien afegit abans, això vol dir que s’ha copiat encara que sigue de /etc/skel de root.</p>
+      <img src="../img/usuaris3_31.png" alt="Captura 31 de la pràctica">
+      <p>Després amb <strong>“su - ona”</strong> accedirem com a ona i afegirem el seu password, com podem observar ens surt el missatge de .profile i el prompt del .bashrc [PixelForge], seguidament provarem les alies <strong>“ajuda”</strong> el qual es mostra el text de benvinguda, el de <strong>“projectes”</strong> que ens porta a /home/ona/projectes i <strong>“pwd”</strong> et mostra el teu pwd.</p>
+      <img src="../img/usuaris3_32.png" alt="Captura 32 de la pràctica">
+      <p>A continuació amb la comanda <strong>“sudo ls -a /home/nvidal”</strong> veurem si la núria que ja existia compta amb el kit, en aquest cas podem observar que no el té, ja que només es copia en el moment de crear l’usuari i els comptes antics no noten res.</p>
+      <img src="../img/usuaris3_33.png" alt="Captura 33 de la pràctica">
+      <p>Seguidament observarem els valors per defecte de useradd amb <strong>“useradd -D”</strong>, com hem pogut veure abans es que la núria no tenia el kit perquè era un usuari antic, això passava per el SHELL=/bin/bash el qual era el culpable.</p>
+      <img src="../img/usuaris3_34.png" alt="Captura 34 de la pràctica">
+      <p>Buscarem d’on surt aquest valor, per a fer-ho ens fixarem que comença per SHELL i es al fitxer de regles de useradd.</p>
+      <img src="../img/usuaris3_35.png" alt="Captura 35 de la pràctica">
+      <p>A continuació crearem a l’usuari quim amb <strong>“sudo useradd -m -c "Quim Roca" quim”</strong> per a que tingui una carpeta i amb <strong>“getent passwd quim”</strong> podem observar que ens surt /bin/sh.</p>
+      <img src="../img/usuaris3_36.png" alt="Captura 36 de la pràctica">
+      <p>Executarem <strong>“sudo ls -a /home/quim”</strong> per a veure la carpeta del quim, com podem observar també compta amb el kit, això passa per havien posat -m el qual fa que el useradd faci una copia de /etc/skel, seguidament amb <strong>“sudo userdel -r quim”</strong> esborrarem l’usuari amb la seva carpeta, podem veure que surt un avís de correu, ho podem deixar passar no passa res.</p>
+      <img src="../img/usuaris3_37.png" alt="Captura 37 de la pràctica">
+      <p>Realitzarem una còpia del fitxer de regles amb <strong>“cp /etc/default/useradd ~/copies/useradd”</strong> i canviarem el shell per defecte amb <strong>“sudo useradd -D -s /bin/bash”</strong>.</p>
+      <img src="../img/usuaris3_38.png" alt="Captura 38 de la pràctica">
+      <p>Podem comprovar el canvis executant <strong>“useradd -D | grep SHELL”</strong> o en el fitxer <strong>“grep '^SHELL' /etc/default/useradd”</strong>, en els dos casos podem observar que el canvi s’ha aplicat, ja que ens apareix <strong>“SHELL=/bin/bash”</strong>.</p>
+      <img src="../img/usuaris3_39.png" alt="Captura 39 de la pràctica">
+      <p>Tornarem a crear a Quim amb <strong>“sudo useradd -m -c "Quim Roca" quim”</strong>, seguidament amb <strong>“getent passwd quim”</strong> en mostra la ruta de l’usuari, en aquest cas ens surt /bin/bash, per últim executarem <strong>“sudo passwd quim”</strong> i li afegirem la seva contrasenya.</p>
+      <img src="../img/usuaris3_40.png" alt="Captura 40 de la pràctica">
+      <p>Seguidament accedirem com a quim amb <strong>“su - quim”</strong> i posarem la seva contrasenya, podem observar que ens surt el missatge de benvinguda i el prompt [PixelForge], seguidament si sortim amb <strong>“exit”</strong> veurem que ens surt el comiat.</p>
+      <img src="../img/usuaris3_41.png" alt="Captura 41 de la pràctica">
+      <p>Realitzarem una còpia del fitxer de les regles d’adduser amb <strong>“cp /etc/adduser.conf ~/copies/adduser.conf”</strong>, seguidament observarem totes les variables que compta el fitxer amb la comanda <strong>“grep -E '^#? ?[A-Z_]+=' /etc/adduser.conf”</strong>, podem observar que en el valor per defecte de DSHELL surt el /bin/bash, això explica per què adduser posada bash.</p>
+      <img src="../img/usuaris3_42.png" alt="Captura 42 de la pràctica">
+      <p>Seguidament comprovarem que no hi ha cap valor canviat amb el comandament <strong>“grep -v '^#' /etc/adduser.conf | grep -v '^$'”</strong>, en aquest cas no ens surt perquè tot el fitxer són comentaris i línies buides, això vol dir que es fa servir els valors per defecte.</p>
+      <img src="../img/usuaris3_43.png" alt="Captura 43 de la pràctica">
+      <p>A continuació amb la comanda <strong>“sudo groupadd pixelforge”</strong> crearem el grup de l’empresa, seguidament obrirem el fitxer adduser.conf amb <strong>“sudo nano /etc/adduser.conf”</strong>.</p>
+      <img src="../img/usuaris3_44.png" alt="Captura 44 de la pràctica">
+      <p>Dins del fitxer buscarem la linea <strong>“EXTRA_GROUPS="pixelforge"”</strong> on afegirem el valor pixelforge i després a més avall canviarem el valor 0 a 1 <strong>“ADD_EXTRA_GROUPS= "1"”</strong>, per últim guardarem tots els canvis fets i sortirem.</p>
+      <img src="../img/usuaris3_45.png" alt="Captura 45 de la pràctica">
+      <p>Després de fer els canvis fets executarem altra vegada <strong>“grep -v '^#' /etc/adduser.conf | grep -v '^$'”</strong>, en aquest cas podem observar que ens surt els valors canviats.</p>
+      <img src="../img/usuaris3_46.png" alt="Captura 46 de la pràctica">
+      <p>Ara amb <strong>“sudo adduser biel”</strong> crearem un usuari anomenat biel amb la mateixa contrasenya de la missió, seguidament compararem els grups d’en Biel i d’ona amb les comandes <strong>“id biel”</strong> i <strong>“id ona”</strong>, com podem observar el biel compta amb el grup Pixelforge, mentres que l’ona no.</p>
+      <img src="../img/usuaris3_47.png" alt="Captura 47 de la pràctica">
+      <p>Realitzarem una còpia del fitxer de normes amb el comandament <strong>“cp /etc/login.defs ~/copies/login.defs”</strong>, després amb <strong>“grep -E '^(UID_MIN|UID_MAX|PASS_|UMASK|HOME_MODE)' /etc/login.defs”</strong> observarem les normes que ens interessen.</p>
+      <img src="../img/usuaris3_48.png" alt="Captura 48 de la pràctica">
+      <p>Seguidament amb la comanda <strong>“sudo chage -l ona”</strong> veurem la caducitat de la contrasenya de l’usuari ona, com podem observar compta amb un màxim de dies per al canvi de contrasenya de 30 dies un mínim de 3, aquests canvis el van realitzar com a proves en clase.</p>
+      <img src="../img/usuaris3_49.png" alt="Captura 49 de la pràctica">
+      <p>A continuació amb el comandament <strong>“sudo nano /etc/login.defs”</strong> obrirem el fitxer de les normes per a poder realitzar els canvis següents.</p>
+      <img src="../img/usuaris3_50.png" alt="Captura 50 de la pràctica">
+      <p>Dins del fitxer baixarem fins trobar les línies de PASS_MAX_DAYS, PASS_MIN_DAYS, PASS_WARN_AGE on afegirem que el màxim de dies són 90, que els dies mínims son de 0 dies i que ens doni un avís 14 dies avans.</p>
+      <img src="../img/usuaris3_51.png" alt="Captura 51 de la pràctica">
+      <p>Per últim comprovarem els canvis amb <strong>“grep '^PASS_' /etc/login.defs”</strong>, com podem observar ens surt els canvis que hem realitzat en el pas anterior.</p>
+      <img src="../img/usuaris3_52.png" alt="Captura 52 de la pràctica">
+      <p>Per a finalitzar crearem a l’usuari jana amb la contrasenya Pixel.2026 fent servir la comanda <strong>“sudo adduser jana”</strong>.</p>
+      <img src="../img/usuaris3_53.png" alt="Captura 53 de la pràctica">
+      <p>Seguidament amb <strong>“sudo chage -l jana”</strong> podem observar la caducitat de la contrasenya, en aquest cas podem observar que està utilitzant la norma nova que hem aplicat abans, ja que la seva contrasenya caducarà d'aquí a 90 dies, mentres que en <strong>“sudo chage -l ona”</strong> ens surt les normes anteriors, ja que el .login.defs només aplica els canvis quan es crear un usuari nou.</p>
+      <img src="../img/usuaris3_54.png" alt="Captura 54 de la pràctica">
       <p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
      </article>
   </section>
