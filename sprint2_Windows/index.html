@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sprint 2 · Gestió de programari i usuaris</title>
+<title> Duel Windows vs Ubuntu</title>
 <link rel="stylesheet" href="../css/estils.css">
 </head>
 <body>
@@ -11,12 +11,12 @@
 <header class="hero">
   <nav class="hero-nav">
     <a href="../index.html">Portada</a>
-    <a href="../sprints.html">Índex de sprints</a>
+    <a href="../sprints_ubuntu.html">Índex de sprints Ubuntu</a>
     <a href="https://github.com/" target="_blank" rel="noopener">Codi a GitHub ↗</a>
   </nav>
   <div class="hero-titol">
-    <p class="miguetes"><a href="../index.html">Portada</a> / <a href="../sprints.html">Índex de sprints</a> / Sprint 2</p>
-    <h1>Sprint 2 · Gestió de programari i usuaris</h1>
+    <p class="miguetes"><a href="../index.html">Portada</a> / <a href="../sprints_Windows.html">Índex de sprints Windows</a> / Duel Windows vs Ubuntu</p>
+    <h1>Sprint 2: Instal·lació, Configuració de Programari de Base i Gestió de Fitxers</h1>
     <p class="subtitol">Índex d'apartats d'aquest sprint</p>
   </div>
 </header>
@@ -29,35 +29,164 @@
         <tr><th>#</th><th>Apartat</th></tr>
       </thead>
       <tbody>
-        <tr><td>1</td><td><a href="#apartat1">Gestors de paquets</a></td></tr>
-        <tr><td>2</td><td><a href="#apartat2">Permisos i propietaris d'arxius</a></td></tr>
+        <tr><td>1</td><td><a href="#apartat1">Duel Windows vs Ubuntu</a></td></tr>
       </tbody>
     </table>
-
     <article class="apartat" id="apartat1">
-      <h2>1. Gestors de paquets</h2>
-      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
-         tempor incididunt ut labore et dolore magna aliqua. El gestor de
-         paquets permet <strong>instal·lar, actualitzar i eliminar</strong>
-         programari de manera controlada.</p>
-      <ul>
-        <li>Actualitzar la llista de paquets disponibles.</li>
-        <li>Instal·lar un paquet nou.</li>
-        <li>Eliminar un paquet que ja no es fa servir.</li>
-      </ul>
+      <h2>1. Duel Windows vs Ubuntu</h2>
+      <p>Per a començar el treball, afegirem un disc dur VDI d’1 GB en la nostra VM de Windows 10 quan estigui apagada, seguidament accedirem a la VM on obrirem l’eina d’administració de discos, on ens mostra que detecta el disc, el qual haurem de configurar per a fer-ho servir, per això especificarem que volem que faci servir la taula de particions GUID o GPT.</p>
+      <img src="../img/duel_01.png" alt="Captura 1 de la pràctica">
+      <p>Seguidament polsarem damunt del disc nou, el qual actualment es un espai no assignat i accedirem en l’opció de <strong>“nou volum simple”</strong>.</p>
+      <img src="../img/duel_02.png" alt="Captura 2 de la pràctica">
+      <p>En fer l’anterior pas accedirem l’assistent per al nou volum simple, on haurem de realitzar diferents configuracions per al nou volum, primer que tot ens preguntaran l’espai del volum, en aquest cas el deixarem que utilitze la mida màxima.</p>
+      <img src="../img/duel_03.png" alt="Captura 3 de la pràctica">
+      <p>En el següent apartat asignarem una lletra al nou volum, en aquest cas li assignarem la lletra <strong>“E”</strong> i polsarem següent per accedir al següent apartat.</p>
+      <img src="../img/duel_04.png" alt="Captura 4 de la pràctica">
+      <p>Per últim especificarem que volem formatar el volum amb la configuració que faci servir el sistema de fitxers NTFS, que el seu tamany sigui predeterminat, que la seva etiqueta siga PROVES i que es faci un formateig ràpid.</p>
+      <img src="../img/duel_05.png" alt="Captura 5 de la pràctica">
+      <p>Ara si accedim dins de l’explorador de fitxers despres de crear el volum, podem observar que en l’apartat anomenat <strong>“aquest equip”</strong> ens apareix el volum <strong>“PROVES”</strong>.</p>
+      <img src="../img/duel_06.png" alt="Captura 6 de la pràctica">
+      <p>Seguidament accedirem al powershell en mode administrador, per a crear la carpeta de treball que farem servir en el duel, per a fer-ho executarem <strong>“New-Item -ItemType Directory C:\duel”</strong> i després crearem el fitxer de l’script de les portes amb <strong>“New-Item C:\duel\porta.ps1”</strong></p>
+      <img src="../img/duel_07.png" alt="Captura 7 de la pràctica">
+      <p>A continuació obrirem el bloc de notes el fitxer de l’script de les portes per a poder afegir el contingut indicat al treball, per a fer-ho executarem la comanda <strong>“notepad C:\duel\porta.ps1”</strong>.</p>
+      <img src="../img/duel_08.png" alt="Captura 8 de la pràctica">
+      <p>Dins del fitxer escriurem el contingut proporcionat en el pdf del treball, seguidament polsarem en arxiu i guardarem els canvis fet i per últim tancarem el bloc de notes.</p>
+      <img src="../img/duel_09.png" alt="Captura 9 de la pràctica">
+      <p>Seguidament accedirem al powershell altra vegada on executarem la comanda <strong>“powershell -ExecutionPolicy Bypass -File C:\duel\porta.ps1 1”</strong> per a provar una porta abans de fer algun pas, en aquest cas com no hem fet res ha d’estar tancada.</p>
+      <img src="../img/duel_10.png" alt="Captura 10 de la pràctica">
+      <p>A continuació engegarem el minador utilitzant la comanda <strong>“Start-Process powershell -ArgumentList '-NoExit','-Command','while ($true) {}'”</strong>, això provocara que s’obri altra finestra nova que no hi ha res visible, però fa que es gasti tota la CPU que pot, per això no haurem de tancar-la.</p>
+      <img src="../img/duel_11.png" alt="Captura 11 de la pràctica">
+      <p>Després obrirem l’eina d’administrador de tasques i accedirem a l’apartat de processos per a polsar l’apartat de la CPU on podrem visualitzar que el procés més alt es del <strong>“Windows PowerShell”</strong>, ja que ell gasta per lo meny un 34% de la CPU.</p>
+      <img src="../img/duel_12.png" alt="Captura 12 de la pràctica">
+      <p>Seguidament buscarem l’apartat anomenat <strong>“Detalls”</strong> i accedirem dins d’ell, on buscarem el nom de powershell.exe que gasta la CPU i guardarem el seu PID, en aquest cas el seu PID es 2632.</p>
+      <img src="../img/duel_13.png" alt="Captura 13 de la pràctica">
+      <p>Seguint dins de l’apartat de detalls polsarem damunt del powershell.exe que gasta molt CPU i triarem l’opció d’establir la prioritat i li canviarem a la baixa, per últim guardarem els canvis.</p>
+      <img src="../img/duel_14.png" alt="Captura 14 de la pràctica">
+      <p>Comprovarem l’assalt s’ha fet correctament amb <strong>“powershell -ExecutionPolicy Bypass -File C:\duel\porta.ps1 1”</strong>, en un cas que estigui tot correcte, la porta s’obrira i ens donara la clau, en aquest si funciona, per això ens mostren la clau de l’assalt 1, la qual és <strong>“+1000”</strong>.</p>
+      <img src="../img/duel_15.png" alt="Captura 15 de la pràctica">
+      <p>En aquest cas haurem d’obrir el monitor de recursos, estant dins polsarem en l’opció de <strong>“CPU”</strong> on buscarem el procés de powershell.exe del minador.</p>
+      <img src="../img/duel_16.png" alt="Captura 16 de la pràctica">
+      <p>Seguidament polsarem damunt del procés i prenarem en l’opció de suspendre el procés, això provocará que el seu ús de la CPU baixi a 0.</p>
+      <img src="../img/duel_17.png" alt="Captura 17 de la pràctica">
+      <p>Com abans he mencionat en fer el pass anterior podem observar que el seu ús de la CPU ha baixat del tot, perquè hem apagat el procés realitzat.</p>
+      <img src="../img/duel_18.png" alt="Captura 18 de la pràctica">
+      <p>Tornarem a fer clic dret, per a seguidament reanudar el procés del procés de powershell.exe, això fara que torni a gastar més CPU.</p>
+      <img src="../img/duel_19.png" alt="Captura 19 de la pràctica">
+      <p>Accedirem altra vegada a l'administrador de tasques i en l’apartat de detalls buscarem el procés de powershell i fent clic dret finalitzarem las tasca.</p>
+      <img src="../img/duel_20.png" alt="Captura 20 de la pràctica">
+      <p>Per últim seguint dins de l’eina administrador de tasques accedirem a l’apartat d’inici i observarem l’impacte d’inici.</p>
+      <img src="../img/duel_21.png" alt="Captura 21 de la pràctica">
+      <p>Dins de l’unitat de proves copiarem una foto jpg i un pdf amb els noms de foto.jpg i apunts.pdf utilitzant l’explorador de fitxers.</p>
+      <img src="../img/duel_22.png" alt="Captura 22 de la pràctica">
+      <p>Seguidament calcularem l’empremta digital dels originals i la desarem utilitzant la comanda <strong>“Get-FileHash E:\* | Select-Object Hash, Path | Out-File C:\duel\originals.txt”</strong>.</p>
+      <img src="../img/duel_23.png" alt="Captura 23 de la pràctica">
+      <p>A continuació observarem els hashes amb el comandament <strong>“Get-Content C:\duel\originals.txt”</strong>, com podem observar ens surt els dos hash dels dos fitxers.</p>
+      <img src="../img/duel_24.png" alt="Captura 24 de la pràctica">
+      <p>Accedirem a l’explorador d’arxius on buscarem l’unitat de PROVES i farem clic dret per a seguidament tria formatar.</p>
+      <img src="../img/duel_25.png" alt="Captura 25 de la pràctica">
+      <p>Dins de formatar, deixarem marcat l’opció de formatar ràpidament i no realitzarem cap canvi, per a després polsar en iniciar, en fer això ens donará un avís que s’esborrara totes les dades de l’unitat, en aquest cas polsarem en acceptar per a continuar el procés.</p>
+      <img src="../img/duel_26.png" alt="Captura 26 de la pràctica">
+      <p>Seguidament descarregarem el TestDisk i el photoRec per a windows des de la web oficial i el descoprimirem dins de la ruta <strong>“C:\duel”</strong>, dins de la carpeta testdisk7.3 fem clic dret a qphotorec_win.exe i l’executarem com a administrador.</p>
+      <img src="../img/duel_28.png" alt="Captura 28 de la pràctica">
+      <p>Dins del QphotoRec triarem el disc d’1GB a la llista de recuperació, seguidament seleccionarem la partició NTFS, després elegirem el tipus de sistema d’arxius <strong>“FAT/NTFS/HFS+/ReiserFS/…”</strong> i que extragi tots els arxius de tota la partició, per últim que es guardi en <strong>“C:\duel”</strong> i prenem buscar.</p>
+      <img src="../img/duel_29.png" alt="Captura 29 de la pràctica">
+      <p>Quan finalitze el procés de búsqueda, accedirem al powershell executarem <strong>“Get-FileHash C:\duel\recup_dir.1\*”</strong> per a comprovar els hashes del que ha trobat, com podem observar son iguals als de originals.txt.</p>
+      <img src="../img/duel_31.png" alt="Captura 31 de la pràctica">
+      <p>Ara amb <strong>“powershell -ExecutionPolicy Bypass -File C:\duel\porta.ps1 2”</strong> comprovarem que la porta de l’assalt estigui oberta i ens doni la seva clau, en aquest cas com a abans ens mostren la clau, la qual és <strong>“D’AURA”</strong>.</p>
+      <img src="../img/duel_32.png" alt="Captura 32 de la pràctica">
+      <p>Tornarem a l’explorador d’arxius i tornarem a polsar en l’opció de formatar en l’unitat de PROVES, però en aquest desmarquem l’opció de format ràpid, el qual pot trigar més.</p>
+      <img src="../img/duel_33.png" alt="Captura 33 de la pràctica">
+      <p>Crearem una carpeta nova per aquest segon intent, per a fer-ho accedirem al powershell i executarem la comanda <strong>“New-Item -ItemType Directory C:\duel\despres”</strong>.</p>
+      <img src="../img/duel_34.png" alt="Captura 34 de la pràctica">
+      <p>Com abans tornarem a realitzar el mateix procés, però en aquest cas el destí sira la carpeta destí <strong>“C:\duel\despres”</strong>.</p>
+      <img src="../img/duel_35.png" alt="Captura 35 de la pràctica">
+      <p>Seguidament observarem que ha trobat en aquest cas amb <strong>“Get-ChildItem C:\duel\despres -Recurse”</strong>, en aquest cas no ens surt res, almeny del recup_dir.1, això significa que no ha trobat cap fitxer.</p>
+      <img src="../img/duel_36.png" alt="Captura 36 de la pràctica">
+      <p>Crearem la carpeta radiologia on realitzarem el volum nou que crearem en l’apartat següent, per a fer-ho executarem la comanda <strong>“New-Item -ItemType Directory C:\duel\radiologia”</strong>.</p>
+      <img src="../img/duel_37.png" alt="Captura 37 de la pràctica">
+      <p>Accedirem a l’administrador de discs on farem clic dret en el disc E <strong>“PROVES”</strong> i triarem l’opció de <strong>“Reduir volum”</strong>.</p>
+      <img src="../img/duel_38.png" alt="Captura 38 de la pràctica">
+      <p>En fer el pas anterior s'obrirà una nova pestanya on elegirem l’espai que volem reduir en MB, en aquest cas escriurem 400 i polsarem en reduir.</p>
+      <img src="../img/duel_39.png" alt="Captura 39 de la pràctica">
+      <p>Seguidament farem clic dret al volum no assignat de 400 MB i triarem l’opció de nou volum simple, en fer això s’obrira l'assistent de crear un nou volum simple, primer que tot especificarem que volem fer servir tot el tamany de volum simple.</p>
+      <img src="../img/duel_40.png" alt="Captura 40 de la pràctica">
+      <p>En l’apartat d’assignar la lletra d’unitat elegirem muntar la següent carpeta NTFS, la qual sira la carpeta <strong>“C:\duel\radiologia”</strong>.</p>
+      <img src="../img/duel_41.png" alt="Captura 41 de la pràctica">
+      <p>Per últim en formatar la partició elegirem que es faci el formateig fent servir el sistema d’arxius NTFS, que el tamany de l’unitat d’assignació siga 64 Kb, i que la seva etiqueta siga <strong>“RADIOLOGIA”</strong>, per a finalitzar marcarem l’opció de formatar rapidament.</p>
+      <img src="../img/duel_42.png" alt="Captura 42 de la pràctica">
+      <p>Comprovarem la mida del cluster amb <strong>“fsutil fsinfo ntfsinfo C:\duel\radiologia\”</strong>, en haura de sortir en la linea de Bytes per cluster, en aquest ha de ser de 65536.</p>
+      <img src="../img/duel_43.png" alt="Captura 43 de la pràctica">
+      <p>Seguidament crearem el mateix informe de 3000 bytes de la practica de radiologia al volum nou amb <strong>“Set-Content -Path C:\duel\radiologia\informe.txt -Value ('A' * 3000) -NoNewline”</strong>, per a després copiar a la unitat que compta amb clusters de 4 KiB.</p>
+      <img src="../img/duel_44.png" alt="Captura 44 de la pràctica">
+      <p>Si accedim a l’explorador i observem el tamany del disc podem veure que el seu tamany es de 4Kb, però si observem les propietats del dos fitxers el seu tamany es de 3000 bytes per als dos, però en el tamany del disc es de 64 kb.</p>
+      <img src="../img/duel_45.png" alt="Captura 45 de la pràctica">
+      <img src="../img/duel_46.png" alt="Captura 46 de la pràctica">
+      <p>A continuació comprovarem l’assalt amb <strong>“powershell -ExecutionPolicy Bypass -File C:\duel\porta.ps1 3”</strong>, com abans podem observar que està tot correcte, per això ens mostren la clau de l’assalt 3, la qual és <strong>“DUEL”</strong>.</p>
+      <img src="../img/duel_47.png" alt="Captura 47 de la pràctica">
+      <p>Obrirem l’eina d’usuaris i grups locals, seguidament prenarem en l’apartat d’acció triarem l’opció d’un nou usuari.</p>
+      <img src="../img/duel_48.png" alt="Captura 48 de la pràctica">
+      <p>A continuació crearem dos usuaris a l’ona i el pau que tindran la mateixa contrasenya Pixel.2026 i desmarcarem l’opció de que l’usuari pot canviar la contrasenya en el següent inici de sessió i prenarem a crear.</p>
+      <img src="../img/duel_49.png" alt="Captura 49 de la pràctica">
+      <p>Seguidament com abans prenarem l’opció d’acció i polsarem en l’opció de crear un nou grup.</p>
+      <img src="../img/duel_51.png" alt="Captura 51 de la pràctica">
+      <p>Dins de crear grups, crearem el grup anomenat artistes hi afegirem a l’usuari ona, per a fer-ho polsarem en afegir i afegirem el nom de l’usuari, per a finalitzar polsarem en crear.</p>
+      <img src="../img/duel_52.png" alt="Captura 52 de la pràctica">
+      <p>Seguidament crearem la carpeta d’art per al grup d’artistes que hem creat abans, per a crear la carpeta farem servir la comanda <strong>“New-Item -ItemType Directory C:\PixelForge\art”</strong></p>
+      <img src="../img/duel_53.png" alt="Captura 53 de la pràctica">
+      <p>A continuació obrirem l’explorador d’arxius, per a seguidament accedir a la carpeta d’art i fer un clic dret i accedir a les seves propietats, dins de les propietats prenarem en seguretat i accedirem a l’apartat d’opcions avançades.</p>
+      <img src="../img/duel_54.png" alt="Captura 54 de la pràctica">
+      <p>Dins de la configuració avançada polsarem primer que tot a deshabilitar la herencia, en fer això ens donaran un avís si en realitzat fer aquest procés, com si volem fer-ho elegirem l’opció de <strong>“convertir els permisos heretats en permisos explícits en aquest objecte”</strong>.</p>
+      <img src="../img/duel_55.png" alt="Captura 55 de la pràctica">
+      <p>Seguidament en la llista d’entrada seleccionarem als usuaris i als usuaris autentificats per a després polsar en esborrar, en fer això sols ens quedaran els usuaris admins i del sistema.</p>
+      <img src="../img/duel_57.png" alt="Captura 57 de la pràctica">
+      <p>A continuació prenem en afegir, per a després seleccionar una entitat de seguretat que en aquest cas artistes i seguidament marcarem en modificar, per últim polsar en aplicar i acceptar.</p>
+      <img src="../img/duel_58.png" alt="Captura 58 de la pràctica">
+      <p>Com podem observar ens quedara així, els usuaris, per a guardar tots els canvis polsarem en aplicar i després en acceptar.</p>
+      <img src="../img/duel_59.png" alt="Captura 59 de la pràctica">
+      <p>Seguidament veurem els permisos que tenen els usuaris amb <strong>“icacls C:\PixelForge\art”</strong>, com podem observar ens surt que els artistes tenen permís de modificar i de passar els permisos als fitxers i les carpetes de dins i que l’heretat, igual que els altres dos, però sols hi ha una diferència que els altres dos tenen control total.</p>
+      <img src="../img/duel_60.png" alt="Captura 60 de la pràctica">
+      <p>A continuació tornarem a opcions avançadess i anirem a la pestanya d’accés efectiu, per a després seleccionar un usuari, el qual en aquest cas es pau i seguidament polsarem en <strong>“veure accés efectiu”</strong>, en aquest cas podem veure que tot ens surt en creu.</p>
+      <img src="../img/duel_61.png" alt="Captura 61 de la pràctica">
+      <img src="../img/duel_62.png" alt="Captura 62 de la pràctica">
+      <p>Però si fem el mateix procés, però amb l’ona, ens surt que te permís per a llegir i escriure, això passa, perquè ella pertany al grup d’artistes.</p>
+      <img src="../img/duel_63.png" alt="Captura 63 de la pràctica">
+      <p>Seguidament en una terminal executarem la comanda <strong>“runas /user:pau cmd”</strong>, això provocara que s’obri un cmd com a pau el qual ens demanara la seva contrasenya.</p>
+      <img src="../img/duel_64.png" alt="Captura 64 de la pràctica">
+      <p>Dins de la finestra nova realitzarem un intent de crear un fitxer a la carpeta d’art utilitzant la comanda <strong>“echo hola &gt; C:\PixelForge\art\pau.txt”</strong>, com podem observar ens mostra accés denegat, ja que el pau no forma part del grup artistes.</p>
+      <img src="../img/duel_65.png" alt="Captura 65 de la pràctica">
+      <p>A continuació farem el mateix, però amb l’usuari d’ona, per a fer-ho executarem la comanda <strong>“runas /user:ona cmd”</strong>.</p>
+      <img src="../img/duel_66.png" alt="Captura 66 de la pràctica">
+      <p>Ara si realitzem la prova de crear un fitxer dins de l’usuari ona utilitzant la comanda <strong>“echo hola &gt; C:\PixelForge\art\ona.txt”</strong>, en aquest cas es un exit, ja que ella forma part del grup artistes i ells tenen permisos de modificar.</p>
+      <img src="../img/duel_67.png" alt="Captura 67 de la pràctica">
+      <p>Per a finalitzar comprovarem que tenim oberta la porta 4 amb <strong>“powershell -ExecutionPolicy Bypass -File C:\duel\porta.ps1 4”</strong>, com les anteriors podem observar que tot està correcte, per això podem visualitzar la clau, la qual és <strong>“SUPERAT”</strong>.</p>
+      <img src="../img/duel_68.png" alt="Captura 68 de la pràctica">
+      <p>A continuació farem una còpia de <strong>“C:\PixelForge”</strong> a l’unitat /MIR que fa un mirall amb el comandament <strong>“robocopy C:\PixelForge E:\copies\pixelforge /MIR”</strong>, com podem observar s’ha realitzat la còpia de tota carpeta de PixelForge, de les seves subcarpetes i del fixer.</p>
+      <img src="../img/duel_69.png" alt="Captura 69 de la pràctica">
+      <p>Ara si repetim la mateixa comanda <strong>“robocopy C:\PixelForge E:\copies\pixelforge /MIR”</strong>, podem observar que no realitzat cap còpia, perquè no ha canviat res, per això han sigut omitits.</p>
+      <img src="../img/duel_70.png" alt="Captura 70 de la pràctica">
+      <p>Seguidament esborrarem el fitxer original d’ona amb el comandament <strong>“Remove-Item C:\PixelForge\art\ona.txt”</strong>.</p>
+      <img src="../img/duel_71.png" alt="Captura 71 de la pràctica">
+      <p>Abans de realitzar altra còpia, farem una còpia sense fer res, per a fer-ho executarem la comanda <strong>“robocopy C:\PixelForge E:\copies\pixelforge /MIR /L”</strong>, en fer això /MIR esborrarà ona.txt i també la còpia.</p>
+      <img src="../img/duel_72.png" alt="Captura 72 de la pràctica">
+      <p>A continuació recuperarem la còpia amb <strong>“robocopy E:\copies\pixelforge\art C:\PixelForge\art ona.txt”</strong>, aquesta comanda va primer a la carpeta d’origen, després a la de destí i per últim al nom del fitxer.</p>
+      <img src="../img/duel_73.png" alt="Captura 73 de la pràctica">
+      <p>Obrirem el programador de tasques, dins de l’eina anirem al menú d’acció i prenem a crear tasca.</p>
+      <img src="../img/duel_74.png" alt="Captura 74 de la pràctica">
+      <p>Dins de crear tasca, anirem a la pestanya general on li posarem el nom de <strong>“Copia de la nit”</strong> i marcarem <strong>“executar amb privilegis més alts”</strong>, seguidament anirem als desencadenadors on crearem un nou i especificarem que sigui diariament a les 2:00:00 i polsarem a acceptar.</p>
+      <img src="../img/duel_75.png" alt="Captura 75 de la pràctica">
+      <p>Per a finalitzar anirem a accions i crearem una nova acció on especificarem que s’inici un programa, en el programa escriurem robocopy i afegirem arguments del text donat en el treball, seguidament en configuració marcarem <strong>“executar la tasca lo abans posible si no hagut cap inici del programa”</strong>, per últim polsarem en acceptar.</p>
+      <img src="../img/duel_77.png" alt="Captura 77 de la pràctica">
+      <p>Com podem observar després de finalitzar les anteriors configuracions, ja tenim creada la tasca anomenada <strong>“Copia de la nit”</strong>, la qual executarem.</p>
+      <img src="../img/duel_79.png" alt="Captura 79 de la pràctica">
+      <p>Seguidament en el powershell executarem la comanda <strong>“Get-Content E:\copies\copia.log -Tail 8”</strong> per a poder observar el registre.</p>
+      <img src="../img/duel_80.png" alt="Captura 80 de la pràctica">
+      <p>Per a finalitzar executarem la comanda <strong>“powershell -ExecutionPolicy Bypass -File C:\duel\porta.ps1 5”</strong>, amb aquesta comanda comprovarem l’assalt ha sigut complet, com totes les anteriors la porta oberta, això significa que ha sigut un exit, ja que la seva clau és <strong>“BRO”</strong>.</p>
+      <img src="../img/duel_81.png" alt="Captura 81 de la pràctica">
+      <p>Després de realitzar tots els passos anteriors haurem de demostrar que he passat les cinc portes, per a fer-ho obrirem la porta final amb la comanda <strong>“powershell -ExecutionPolicy Bypass -File C:\duel\porta.ps1 6”</strong>, com podem observar totes les portes estan obertes, ja que veiem totes les claus.</p>
+      <img src="../img/duel_82.png" alt="Captura 82 de la pràctica">
       <p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
-    </article>
-    <article class="apartat" id="apartat2">
-      <h2>2. Permisos i propietaris d'arxius</h2>
-      <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi
-         ut aliquip ex ea commodo consequat. Cada arxiu té un
-         <strong>propietari, un grup i uns permisos</strong> que en determinen
-         l'accés.</p>
-      <img src="../img/exemple.svg" alt="Exemple de captura de pantalla dels permisos d'un arxiu">
-      <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum
-         dolore eu fugiat nulla pariatur.</p>
-      <p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
-    </article>
+     </article>
+    
   </section>
 </main>
 
@@ -68,7 +197,17 @@
     </a>
     <span>Contingut sota llicència <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ca" target="_blank" rel="license noopener">CC BY-NC-SA 4.0</a></span>
   </p>
-  <p class="autoria">Autor/a: <strong>Nom Cognom1 Cognom2</strong> · Pràctica 0 · Sistemes Operatius (ISOPJ1)</p>
+  <p class="autoria">Autor/a: <strong>Valeria Angela Ochoa Miranda</strong> · Pràctica 0 · Sistemes Operatius (0369)</p>
+   <a href="https://valeriaangelaochoam.github.io/sistemes_operatius/" target="_blank" rel="noopener noreferrer">Sistemes_Operatius</a>
+    © 2026 by
+    <a href="https://github.com/valeriaangelaochoam" target="_blank" rel="noopener noreferrer">Valeria Angela Ochoa Miranda</a>
+    is licensed under
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="license noopener noreferrer">CC BY-NC-SA 4.0</a>
+    <img src="https://mirrors.creativecommons.org/presskit/icons/cc.svg" alt="" style="max-width: 1em;max-height:1em;margin-left: .2em;">
+    <img src="https://mirrors.creativecommons.org/presskit/icons/by.svg" alt="" style="max-width: 1em;max-height:1em;margin-left: .2em;">
+    <img src="https://mirrors.creativecommons.org/presskit/icons/nc.svg" alt="" style="max-width: 1em;max-height:1em;margin-left: .2em;">
+    <img src="https://mirrors.creativecommons.org/presskit/icons/sa.svg" alt="" style="max-width: 1em;max-height:1em;margin-left: .2em;">
+  </p>
 </footer>
 
 </body>
