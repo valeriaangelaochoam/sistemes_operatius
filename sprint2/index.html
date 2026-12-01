@@ -520,6 +520,30 @@
       <img src="../img/copies_48.png" alt="Captura 48 de la pràctica">
       <p>Per a finalitzar tornarem a la terminal i executarem la comanda <strong>“cat ~/sala/notes/clau4.txt”</strong>, com podem observar, ja ens apareix l'última clau en la carpeta que voliem, això ho podem saber, ja que ens mostren que la clau és PROVAR.</p>
       <img src="../img/copies_50.png" alt="Captura 50 de la pràctica">
+        <p>Seguidament instal·larem el cron amb <strong>“sudo apt install cron”</strong>, en aquest cas ens diu que no s’ha realitzat cap canvi, ja que el teniem instal·lat fa temps, per a després accedir al directori <strong>“escape”</strong> a l’executar <strong>“cd ~/escape”</strong> i crear dins un script de la còpia amb <strong>“nano copia_nit.sh”</strong>.</p>
+      <img src="../img/copies_51.png" alt="Captura 51 de la pràctica">
+      <p>Dins de l’script escriurem el contingut que ens especifiquen en la tasca, per a seguidament guardar tots els canvis fets amb CTRL+O i sortir de l’script amb CTRL+X.</p>
+      <img src="../img/copies_52.png" alt="Captura 52 de la pràctica">
+      <p>Després d’escriure l’script què farem servir li donarem permís d’execució amb <strong>“chmod +x copia_nit.sh”</strong>, seguidament comprovarem que funciona amb la comanda <strong>“./copia_nit.sh”</strong> i per últim observarem el registre amb <strong>“cat ~/copies.log”</strong>, com podem observar la còpia a funcionat, però la clau no surt, això passa perquè l’executat nosaltres.</p>
+      <img src="../img/copies_53.png" alt="Captura 53 de la pràctica">
+      <p>Abans de configurar el crontab buscarem la ruta de la nostra carpeta personal amb <strong>“echo $HOME”</strong>, seguidament obrirem el crontab amb <strong>“crontab -e”</strong> i elegirem l’editor de nano el qual es 1, per últim afegirem una linea al final per a que es faci una copia cada nit a les 2 utilitzan l’script de la meva ruta.</p>
+      <img src="../img/copies_54.png" alt="Captura 54 de la pràctica">
+      <p>Abans de finalitzar comprovarem que la tasca que hem realitzat s’hagi guardat al crontab, per a fer-ho executarem la comanda <strong>“crontab -l”</strong>, com podem observar s’ha guardat correctament.</p>
+      <img src="../img/copies_55.png" alt="Captura 55 de la pràctica">
+      <p>Per últim si executem la comanda <strong>“cat ~/copies.log”</strong> podem observar que ens surten les dates i les hores on s’han realitzat una copia de seguretat amb conjuntament de la clau de la sala 5, la qual es <strong>“NO”</strong>.</p>
+      <img src="../img/copies_56.png" alt="Captura 56 de la pràctica">
+      <p>Per a poder completar la última sala executarem la comanda <strong>“sudo apt install anacron”</strong> per a comprovar si l’eina anacron es instal·lat, en aquest cas ja el tenim instal·lat, seguidament amb el comandament <strong>“sudo nano /etc/cron.daily/informe-sala”</strong> crearem l’script de l’informe a la carpeta de les tasques diàries.</p>
+      <img src="../img/copies_57.png" alt="Captura 57 de la pràctica">
+      <p>Dins de l’script escriurem tot el contingut que ens indiquen en el treball, per a després guardar tots els canvis i sortir de l’script amb CTRL+X.</p>
+      <img src="../img/copies_58.png" alt="Captura 58 de la pràctica">
+      <p>Seguidament li donarem a l’script creat permís d’execució amb la comanda <strong>“sudo chmod +x /etc/cron.daily/informa-sala”</strong> i per últim comprovarem que el <strong>“run-parts”</strong> el pugui veure, com podem observar el veu.</p>
+      <img src="../img/copies_59.png" alt="Captura 59 de la pràctica">
+      <p>A continuació obrirem la configuració anacron amb <strong>“sudo nano /etc/anacrontab”</strong>, per a després fer un canvi en la línea de cron.daily, el canvi que farem es canviar els 5 minuts a 1 minut per retard.</p>
+      <img src="../img/copies_60.png" alt="Captura 60 de la pràctica">
+      <p>Després amb la comanda <strong>“sudo cat /var/spool/anacron/cron.daily”</strong> veurem quan va executar les tasques diàries per última vegada, en aquest cas ens surt que s’ha realitzat avui, seguidament esborrarem la marca, per a que l’anacron cregui que avui encara no s’ha fet amb <strong>“sudo rm /var/spool/anacron/cron.daily”</strong>.</p>
+      <img src="../img/copies_61.png" alt="Captura 61 de la pràctica">
+      <p>Reiniciarem la VM, en accedir executarem <strong>“cat /var/log/informe-sala.log”</strong> per a observar quan s’ha realitzat la còpia, com podem observar també ens dona la clau 6, la qual es <strong>“SERVEIX”</strong>, a continuació revisarem quin dia a sigut l'últim dia que s’ha realitzat les tasques diàries com abans mostraran que ha sigut avui amb <strong>“sudo cat /var/spool/anacron/cron.daily”</strong>, per a finalitzar amb <strong>“echo”</strong> mostrarem la frase secreta que es troba juntant totes les claus.</p>
+      <img src="../img/copies_62.png" alt="Captura 62 de la pràctica">
       <p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
      </article>
       
